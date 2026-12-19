@@ -278,7 +278,7 @@
         .dense .ship-name { font-size: clamp(20px, 2vw, 36px); }
         .dense .departure { font-size: clamp(28px, 2.9vw, 52px); }
         .dense .boarding-time { font-size: clamp(24px, 2.4vw, 44px); }
-        .dense .type-pill { font-size: clamp(14px, 1.25vw, 22px); }
+        .dense .type-pill { font-size: clamp(18px, 1.25vw, 22px); }
         .dense .row-number {
             width: clamp(32px, 2.7vw, 48px);
             height: clamp(32px, 2.7vw, 48px);
@@ -289,7 +289,7 @@
         .denser .ship-name { font-size: clamp(17px, 1.7vw, 30px); }
         .denser .departure { font-size: clamp(24px, 2.4vw, 44px); }
         .denser .boarding-time { font-size: clamp(20px, 2vw, 36px); }
-        .denser .type-pill { font-size: clamp(12px, 1.05vw, 18px); padding: 0.4vh 0.8vw; }
+        .denser .type-pill { font-size: clamp(24px, 1.05vw, 18px); padding: 0.4vh 0.8vw; }
         .denser .row-number {
             width: clamp(28px, 2.3vw, 40px);
             height: clamp(28px, 2.3vw, 40px);
@@ -381,7 +381,7 @@
             border-radius: 8px;
             background: #E5F4FC;
             color: #087DB0;
-            font-size: clamp(16px, 1.5vw, 27px);
+            font-size: clamp(24px, 1.5vw, 27px);
             font-weight: 800;
             white-space: nowrap;
         }
@@ -700,8 +700,8 @@
                                 <tr>
                                     <th>No.</th>
                                     <th>Nama Kapal</th>
-                                    <th>Jam Kedatangan</th>
                                     <th>Jenis Kapal</th>
+                                    <th>Jam Kedatangan</th>
                                 </tr>
                             </thead>
 
@@ -931,8 +931,8 @@
         const tr = document.createElement("tr");
         tr.appendChild(makeCell(makeEl("span", "row-number", no)));
         tr.appendChild(makeCell(makeEl("div", "ship-name", ship.nama)));
-        tr.appendChild(makeCell(makeEl("div", "departure", formatTime(ship.jam))));
         tr.appendChild(makeCell(makeEl("span", "type-pill", ship.jenis)));
+        tr.appendChild(makeCell(makeEl("div", "departure", formatTime(ship.jam))));
         return tr;
     }
 
