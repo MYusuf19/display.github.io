@@ -779,7 +779,7 @@
 
 
     // PERGANTIAN HALAMAN OTOMATIS (KEBERANGKATAN <-> KEDATANGAN)
-    const PAGE_INTERVAL = 10 * 1000; // 10 detik
+    const PAGE_INTERVAL = 20 * 1000; // 20 detik
 
     const pages = document.querySelectorAll(".page");
     const dots = document.querySelectorAll("#pageDots .dot");
@@ -885,6 +885,20 @@
         return m === null ? String(text || "-") : minutesToTime(m);
     }
 
+    // Durasi pelayaran (menit) per jenis kapal, ditambahkan ke jam berangkat
+    // untuk mendapatkan jam kedatangan di Ulee Lheue
+    function travelMinutes(jenis) {
+        const type = String(jenis || "").toLowerCase().replace(/[\s\-]/g, "");
+        if (type.includes("kapalcepat")) return 45;   // Kapal Cepat: +45 menit
+        if (type.includes("ferirore") || type.includes("feriroro")) return 120; // Feri RoRo: +2 jam
+        return 0;
+    }
+
+    function arrivalTime(text, jenis) {
+        const m = timeToMinutes(text);
+        return m === null ? String(text || "-") : minutesToTime(m + travelMinutes(jenis));
+    }
+
     function boardingTime(text) {
         const m = timeToMinutes(text);
         return m === null ? "-" : minutesToTime(m - BOARDING_OFFSET_MIN);
@@ -974,7 +988,11 @@
         // Tujuan selain Ulee Lheue -> Keberangkatan
         const departures = ships.filter(s => s.tujuan !== LOCAL_PORT).sort(sortByTime);
         // Tujuan Ulee Lheue -> Kedatangan
-        const arrivals = ships.filter(s => s.tujuan === LOCAL_PORT).sort(sortByTime);
+        // Jam kedatangan = jam dari API + durasi sesuai jenis kapal
+        const arrivals = ships
+            .filter(s => s.tujuan === LOCAL_PORT)
+            .map(s => ({ ...s, jam: arrivalTime(s.jam, s.jenis) }))
+            .sort(sortByTime);
 
         renderTable("departureTable", "departureBody", 5, departures,
             buildDepartureRow, "Belum ada jadwal keberangkatan");
